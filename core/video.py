@@ -6,8 +6,8 @@ from streamlit_webrtc import VideoProcessorBase
 
 from core.recognition import LetterRecognizer
 
-HOLD_SECONDS = 1.0          # lettre tenue 1 seconde pour être validée
-AUTO_SPACE_SECONDS = 2.0    # main absente pendant ce délai -> espace
+HOLD_SECONDS = 1.0  # lettre tenue 1 seconde pour être validée
+AUTO_SPACE_SECONDS = 2.0  # main absente pendant ce délai -> espace
 MAX_LENGTH = 200
 
 
@@ -73,7 +73,11 @@ class SignProcessor(VideoProcessorBase):
 
     def add_space(self):
         with self._lock:
-            if self._text and not self._text.endswith(" ") and len(self._text) < MAX_LENGTH:
+            if (
+                self._text
+                and not self._text.endswith(" ")
+                and len(self._text) < MAX_LENGTH
+            ):
                 self._text += " "
             self._no_hand_since = None
 
@@ -86,7 +90,7 @@ class SignProcessor(VideoProcessorBase):
                 self._text = self._text[:-1]
             self._candidate = ""
             self._since = time.time()
-            self._no_hand_since = None   # relance le délai de l'espace automatique
+            self._no_hand_since = None  # relance le délai de l'espace automatique
 
     def clear(self):
         with self._lock:

@@ -1,0 +1,24 @@
+artifact_path: /Users/nada/Desktop/Studies/HearMe/mlruns/1/models/m-2919dabacd19457c8dbc99e90396a0f0/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.11.18
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.4.1.post1
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+mlflow_version: 3.19.0
+model_id: m-2919dabacd19457c8dbc99e90396a0f0
+model_size_bytes: 18253
+model_uuid: m-2919dabacd19457c8dbc99e90396a0f0
+prompts: null
+run_id: 3bfd549c6ece474e9b3fa22d8aa5684c
+utc_time_created: '2026-12-21 21:47:25.307821'

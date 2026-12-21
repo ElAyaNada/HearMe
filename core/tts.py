@@ -15,7 +15,7 @@ async def _synthesize(text: str, voice: str) -> bytes:
 
 
 def synthesize(text: str, gender: str, lang: str = "fr") -> bytes:
-    """Renvoie un MP3. Nécessite internet. Lève une exception si le service est injoignable."""
+    """Renvoie un MP3 (internet requis). Lève une exception si injoignable."""
     audio = asyncio.run(_synthesize(text, edge_voice_for(gender, lang)))
     if not audio:
         raise RuntimeError("Aucun audio généré.")

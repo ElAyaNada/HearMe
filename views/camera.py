@@ -19,10 +19,16 @@ ctx = webrtc_streamer(
 )
 
 col_a, col_b = st.columns(2)
-lang = col_a.selectbox("Langue de lecture", list(LANGUAGES), format_func=lambda k: LANGUAGES[k])
+lang = col_a.selectbox(
+    "Langue de lecture", list(LANGUAGES), format_func=lambda k: LANGUAGES[k]
+)
 auto_space = col_b.checkbox("Espace automatique", value=True)
 space_delay = col_b.slider(
-    "Délai sans main avant l'espace (secondes)", 1.0, 4.0, 2.0, 0.5,
+    "Délai sans main avant l'espace (secondes)",
+    1.0,
+    4.0,
+    2.0,
+    0.5,
     disabled=not auto_space,
 )
 if ctx.video_processor:
@@ -67,10 +73,15 @@ if st.button("Confirmer et écouter", type="primary"):
             st.session_state.last_text = text
             st.session_state.play_now = True
         except Exception:
-            st.error("Impossible de générer la voix. Vérifiez votre connexion internet.")
+            st.error(
+                "Impossible de générer la voix. Vérifiez votre connexion internet."
+            )
 
 if st.session_state.get("last_audio"):
     voice_label = VOICES.get(user["voice_gender"], {}).get("label", "")
-    st.write(f"Dernière phrase lue : **{st.session_state.last_text}** ({voice_label.lower()})")
+    st.write(
+        f"Dernière phrase lue : **{st.session_state.last_text}** "
+        f"({voice_label.lower()})"
+    )
     autoplay = st.session_state.pop("play_now", False)
     st.audio(st.session_state.last_audio, format="audio/mp3", autoplay=autoplay)

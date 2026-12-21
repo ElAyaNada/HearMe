@@ -23,8 +23,12 @@ with tab_login:
 with tab_register:
     with st.form("register_form"):
         r_email = st.text_input("E-mail", key="r_email")
-        r_password = st.text_input("Mot de passe (8 caractères minimum)", type="password", key="r_pw")
-        r_password2 = st.text_input("Confirmer le mot de passe", type="password", key="r_pw2")
+        r_password = st.text_input(
+            "Mot de passe (8 caractères minimum)", type="password", key="r_pw"
+        )
+        r_password2 = st.text_input(
+            "Confirmer le mot de passe", type="password", key="r_pw2"
+        )
         r_submitted = st.form_submit_button("Créer mon compte")
     if r_submitted:
         if r_password != r_password2:

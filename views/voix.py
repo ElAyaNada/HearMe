@@ -24,4 +24,3 @@ if st.button("Enregistrer ma voix"):
     database.update_voice(user["id"], choice)
     st.session_state.user["voice_gender"] = choice
     st.success(f"Voix enregistrée : {VOICES[choice]['label'].lower()}.")
-    

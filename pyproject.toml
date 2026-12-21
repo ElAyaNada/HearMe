@@ -1,0 +1,16 @@
+[tool.black]
+line-length = 88
+extend-exclude = '/(model|venv|\.venv)/'
+
+[tool.ruff]
+line-length = 88
+extend-exclude = ["model", "venv", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

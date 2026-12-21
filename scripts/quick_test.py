@@ -12,7 +12,9 @@ rec = LetterRecognizer()
 cap = cv2.VideoCapture(0)
 good, total = 0, 0
 
-print("Tapez la lettre que vous allez signer (0 = aucune main). Entrée vide = terminer.")
+print(
+    "Tapez la lettre que vous allez signer (0 = aucune main). Entrée vide = terminer."
+)
 while True:
     expected = input("\nLettre attendue : ").strip().upper()
     if not expected:
@@ -26,8 +28,16 @@ while True:
             frame = f
             view = f.copy()
             left = 4 - int(time.time() - start)
-            cv2.putText(view, f"Signe {expected} : photo dans {left}", (30, 50),
-                        cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
+            cv2.putText(
+                view,
+                f"Signe {expected} : photo dans {left}",
+                (30, 50),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                1,
+                (255, 255, 255),
+                2,
+                cv2.LINE_AA,
+            )
             cv2.imshow("Test", view)
             cv2.waitKey(1)
 
@@ -38,7 +48,10 @@ while True:
     d = rec.predict(frame)
     expected_letter = None if expected == "0" else expected
     verdict = "OK" if d.letter == expected_letter else "ECHEC"
-    print(f"Mains vues : {d.hands_count} | Lettre : {d.letter} | Attendu : {expected_letter} -> {verdict}")
+    print(
+        f"Mains vues : {d.hands_count} | Lettre : {d.letter} | "
+        f"Attendu : {expected_letter} -> {verdict}"
+    )
     total += 1
     good += verdict == "OK"
 

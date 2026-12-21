@@ -33,7 +33,9 @@ def login(email: str, password: str):
         return None
     if len(password.encode("utf-8")) > 72:
         return None
-    if not bcrypt.checkpw(password.encode("utf-8"), user["password_hash"].encode("utf-8")):
+    if not bcrypt.checkpw(
+        password.encode("utf-8"), user["password_hash"].encode("utf-8")
+    ):
         return None
     return {
         "id": user["id"],

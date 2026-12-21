@@ -3,6 +3,7 @@
 Même prétraitement que model/app.py : 21 points de la main, x et y diminués
 du minimum de la main -> 42 nombres envoyés au modèle.
 """
+
 import pickle
 from dataclasses import dataclass
 from pathlib import Path
@@ -17,10 +18,10 @@ MODEL_PATH = Path(__file__).resolve().parent.parent / "model" / "assets" / "mode
 
 @dataclass
 class Detection:
-    letter: Optional[str]    # None si aucune prédiction possible
-    bbox: Optional[tuple]    # (x1, y1, x2, y2) en pixels, None si aucune main
-    hands_count: int         # nombre de mains vues
-    landmarks: list          # points MediaPipe, pour le dessin
+    letter: Optional[str]  # None si aucune prédiction possible
+    bbox: Optional[tuple]  # (x1, y1, x2, y2) en pixels, None si aucune main
+    hands_count: int  # nombre de mains vues
+    landmarks: list  # points MediaPipe, pour le dessin
 
 
 class LetterRecognizer:
@@ -76,8 +77,16 @@ class LetterRecognizer:
             x1, y1, x2, y2 = detection.bbox
             cv2.rectangle(frame_bgr, (x1, y1), (x2, y2), (255, 255, 255), 3)
             if detection.letter:
-                cv2.putText(frame_bgr, detection.letter, (x1, max(y1 - 10, 30)),
-                            cv2.FONT_HERSHEY_SIMPLEX, 1.3, (255, 255, 255), 3, cv2.LINE_AA)
+                cv2.putText(
+                    frame_bgr,
+                    detection.letter,
+                    (x1, max(y1 - 10, 30)),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    1.3,
+                    (255, 255, 255),
+                    3,
+                    cv2.LINE_AA,
+                )
         return frame_bgr
 
     def close(self):

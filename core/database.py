@@ -19,8 +19,7 @@ def db():
 
 def init_db():
     with db() as conn:
-        conn.execute(
-            """
+        conn.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 email TEXT NOT NULL UNIQUE,
@@ -28,8 +27,7 @@ def init_db():
                 voice_gender TEXT NOT NULL DEFAULT 'female',
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             )
-            """
-        )
+            """)
 
 
 def create_user(email: str, password_hash: str):
@@ -43,9 +41,7 @@ def create_user(email: str, password_hash: str):
 
 def get_user_by_email(email: str):
     with db() as conn:
-        return conn.execute(
-            "SELECT * FROM users WHERE email = ?", (email,)
-        ).fetchone()
+        return conn.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
 
 
 def update_voice(user_id: int, voice_gender: str):
