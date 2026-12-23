@@ -17,3 +17,5 @@ def normalize(coords):
     for x, y in zip(xs, ys):
         out.extend([x - min_x, y - min_y])
     return out
+
+x = {  "a":1,"b":2 }
