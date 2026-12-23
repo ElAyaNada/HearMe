@@ -95,6 +95,7 @@ jobs:
             mlartifacts/
 
   performance:
+    timeout-minutes: 15
     needs: training
     runs-on: ubuntu-latest
     steps:
@@ -112,9 +113,17 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Cache JMeter
+        id: jmeter-cache
+        uses: actions/cache@v4
+        with:
+          path: apache-jmeter-5.6.3
+          key: jmeter-5.6.3
       - name: Install JMeter
+        if: steps.jmeter-cache.outputs.cache-hit != 'true'
         run: |
-          curl -fSL \
+          curl -fSL --retry 5 --retry-delay 5 --retry-all-errors \
+            --connect-timeout 20 --max-time 300 \
             https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz \
             -o jmeter.tgz
           tar -xzf jmeter.tgz
