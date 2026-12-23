@@ -1,0 +1,10 @@
+groups:
+  - name: hearme
+    rules:
+      - alert: HearMeApiDown
+        expr: up{job="hearme-api-azure"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "L'API HearMe ne répond plus"
