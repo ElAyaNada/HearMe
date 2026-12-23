@@ -14,3 +14,7 @@ def test_normalize_removes_minimum():
 def test_normalize_wrong_length():
     with pytest.raises(ValueError):
         normalize([0.1] * 10)
+
+
+def test_experience_echec():
+    assert 1 == 2
