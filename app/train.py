@@ -10,7 +10,7 @@ from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import train_test_split
 
 DATA_PATH = "data/landmarks.csv"
-F1_THRESHOLD = 0.90
+F1_THRESHOLD = 1.01
 
 
 def load_data(path=DATA_PATH):
