@@ -143,6 +143,7 @@ jobs:
           exit 1
       - name: Execute JMeter
         run: |
+          rm -rf jmeter-report results.jtl
           apache-jmeter-5.6.3/bin/jmeter \
             -n \
             -t performance/test.jmx \
